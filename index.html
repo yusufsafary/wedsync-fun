@@ -1,0 +1,488 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="WedSync. Private AI wedding planner for global couples. See venue, seating, budget and day plan before it happens. No vendor spam. App coming soon on App Store and Google Play.">
+<link rel="canonical" href="https://wedsync.fun/">
+<meta property="og:title" content="WedSync · See your wedding before it happens">
+<meta property="og:description" content="Private AI wedding planner for global couples. Venue 3D, seating AI, RSVP, budget, culture templates. No vendor spam.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://wedsync.fun/">
+<meta property="og:image" content="https://wedsync.fun/assets/venue.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='38' cy='55' r='26' fill='none' stroke='%23d98a9e' stroke-width='7'/%3E%3Ccircle cx='62' cy='55' r='26' fill='none' stroke='%23c9a86a' stroke-width='7'/%3E%3C/svg%3E">
+<title>WedSync · See your wedding before it happens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Manrope,system-ui,sans-serif;background:#fffaf4;color:#3a2931;overflow-x:hidden}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,54px);color:#fffaf4;text-shadow:0 1px 18px rgba(60,30,40,.4)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:34px}.logo i{color:#f2c6cf}
+nav .links{display:flex;gap:30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+nav a{color:inherit;text-decoration:none}
+.start{border:1px solid rgba(255,250,244,.85);padding:11px 22px;border-radius:999px;backdrop-filter:blur(8px);background:rgba(58,41,49,.2)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#2e2027}
+.hero img.bg{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;object-position:center 58%;opacity:0;transition:opacity 1.1s ease;will-change:transform}
+.hero img.bg.on{opacity:1}
+#night{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,20,52,.55),rgba(46,28,64,.35) 55%,rgba(20,14,38,.75));opacity:0;pointer-events:none;z-index:2}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(46,28,36,.42),transparent 34%,transparent 50%,rgba(46,28,36,.66) 90%),linear-gradient(90deg,rgba(46,28,36,.36),transparent 55%);pointer-events:none}
+#petals{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hero-in{position:relative;z-index:5;width:100%;max-width:1440px;margin:auto;padding:124px clamp(20px,4vw,54px) 40px;color:#fffaf4}
+.eyebrow{letter-spacing:.42em;font-size:11px;text-transform:uppercase;font-weight:800;color:#f6d9de}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(58px,9.2vw,136px);line-height:.9;margin:16px 0 18px;text-shadow:0 4px 44px rgba(46,28,36,.5)}
+h1 em{color:#f7cfd7}
+.sub{max-width:560px;font-size:clamp(16px,1.6vw,19px);line-height:1.65;color:rgba(255,250,244,.94)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:16px 30px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;cursor:pointer;border:0;font-family:Manrope}
+.btn.solid{background:#fffaf4;color:#3a2931}.btn.ghost{border:1px solid rgba(255,250,244,.85);color:#fffaf4;background:rgba(58,41,49,.18);backdrop-filter:blur(8px)}
+.venuebar{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid rgba(255,250,244,.6);background:rgba(46,28,36,.32);color:#fffaf4;padding:11px 20px;border-radius:999px;font:800 13px Manrope;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(10px);transition:.3s}
+.chip.on{background:#fffaf4;color:#3a2931}
+.timewrap{display:flex;align-items:center;gap:14px;margin-left:8px;background:rgba(46,28,36,.32);border:1px solid rgba(255,250,244,.45);padding:10px 18px;border-radius:999px;backdrop-filter:blur(10px)}
+.timewrap label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:#f6d9de}
+.timewrap output{font-weight:800;font-size:14px;min-width:74px}
+input[type=range]{-webkit-appearance:none;width:150px;height:4px;border-radius:99px;background:linear-gradient(90deg,#f6c98b,#e8a7bb,#7d76b8);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fffaf4;border:2px solid #e8b7c3;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
+.hero-bar{margin-top:30px;border-top:1px solid rgba(255,250,244,.35);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.hero-bar b{color:#f7cfd7;font-size:15px}
+section{max-width:1440px;margin:auto;padding:clamp(56px,8vw,110px) clamp(20px,4vw,54px)}
+.kicker{letter-spacing:.4em;font-size:11px;text-transform:uppercase;font-weight:800;color:#b07d8e}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(42px,5.6vw,76px);line-height:.98;margin:14px 0 16px}
+h2 em{color:#c98a9b}
+.lead{max-width:640px;line-height:1.7;color:#6d5661;font-size:17px}
+.console{margin-top:42px;background:linear-gradient(150deg,#fffdf9,#fdf1ec 55%,#f1ecfa);border:1px solid #eedbd4;border-radius:34px;box-shadow:0 50px 110px rgba(160,110,120,.2);overflow:hidden}
+.tabs{display:flex;gap:8px;padding:16px;flex-wrap:wrap;border-bottom:1px solid #eedbd4}
+.tab{border:1px solid #e7cfc7;background:transparent;padding:11px 19px;border-radius:999px;font:700 14px Manrope;color:#6d5661;cursor:pointer;transition:.25s}
+.tab.on{background:#3a2931;color:#fffaf4;border-color:#3a2931}
+.pane{display:none;padding:clamp(22px,3.4vw,44px)}.pane.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.venue-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:26px}
+.venue-photo{position:relative;border-radius:24px;overflow:hidden;min-height:420px}
+.venue-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.venue-photo img.on{opacity:1}
+.venue-photo .tag{position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(255,250,244,.93);padding:10px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h3.serif{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:500;margin-bottom:8px}
+.muted{line-height:1.65;color:#6d5661}
+.guests-pool{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.gchip{padding:9px 15px;border-radius:999px;background:#fff;border:1.5px solid #e7cfc7;font:700 13px Manrope;color:#7c5563;cursor:pointer;transition:.25s}
+.gchip.sel{background:#c98a9b;color:#fff;border-color:#c98a9b;transform:translateY(-2px)}
+.gchip.done{opacity:.38;text-decoration:line-through}
+.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.tbl{aspect-ratio:1;border-radius:50%;border:1.5px dashed #d9b3bd;display:grid;place-items:center;text-align:center;font-weight:800;color:#a97c8a;background:#fff;cursor:pointer;transition:.3s;font-size:14px;padding:6px}
+.tbl small{display:block;font-size:10px;font-weight:700;color:#b98d9a}
+.tbl.full{background:#f6d9de;border-style:solid;color:#7c4a5a}
+.tbl:hover{transform:scale(1.05)}
+.meter{height:8px;border-radius:99px;background:#f0e2dc;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#e8b7c3,#c9a86a);border-radius:99px;transition:width .6s}
+.stat{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:#6d5661;font-weight:700}
+.chat{display:grid;gap:12px;max-width:760px}
+.msg{padding:16px 20px;border-radius:22px;line-height:1.6;font-size:15px;max-width:88%}
+.msg.ai{background:#fff;border:1px solid #eedbd4;border-bottom-left-radius:6px}
+.msg.me{background:#3a2931;color:#fffaf4;margin-left:auto;border-bottom-right-radius:6px}
+.msg b{color:#c98a9b}.msg.me b{color:#f7cfd7}
+.ask{display:flex;gap:10px;margin-top:6px}
+.ask input,.field input,.field select{flex:1;padding:15px 20px;border-radius:999px;border:1.5px solid #e7cfc7;background:#fff;font:600 15px Manrope;color:#3a2931;outline:none;min-width:0}
+.ask input:focus,.field input:focus{border-color:#c98a9b}
+.ask button{padding:15px 26px;border-radius:999px;border:0;background:#c98a9b;color:#fff;font:800 15px Manrope;cursor:pointer}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{padding:9px 16px;border-radius:999px;border:1px solid #e7cfc7;background:transparent;font:700 13px Manrope;color:#7c5563;cursor:pointer}
+.rows{display:grid}
+.row{display:flex;justify-content:space-between;gap:16px;padding:18px 4px;border-bottom:1px solid #eedbd4;align-items:center}
+.row span{color:#8a707c;font-size:14px}.amt{font-weight:800;white-space:nowrap}
+.pill{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:#e6efe1;color:#4c6b4f}.pill.due{background:#f7ecd4;color:#8a6d2f}.pill.ai{background:#ece7fa;color:#5f5490}
+.field{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.field button{padding:15px 26px;border-radius:999px;border:0;background:#3a2931;color:#fffaf4;font:800 15px Manrope;cursor:pointer}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:10px}
+.sliderbox{background:#fff;border:1px solid #eedbd4;border-radius:24px;padding:24px}
+.sliderbox label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:#b07d8e;display:block;margin-bottom:12px}
+.sliderbox output{font-family:"Cormorant Garamond",serif;font-size:40px;display:block;margin-bottom:10px}
+.sliderbox input{width:100%}
+.bars{display:grid;gap:14px;margin-top:22px}
+.bar{display:grid;grid-template-columns:150px 1fr 84px;gap:14px;align-items:center;font-size:14px;font-weight:700;color:#6d5661}
+.bar .track{height:12px;background:#f0e2dc;border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;transition:width .6s}
+.total{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,5vw,64px);margin-top:26px}
+.total em{color:#c98a9b}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.vcard{background:#fff;border:1px solid #eedbd4;border-radius:24px;padding:24px;transition:.3s}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(160,110,120,.18)}
+.vcard h4{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:500}
+.vcard p{color:#8a707c;font-size:14px;line-height:1.6;margin:6px 0 14px}
+.vcard .meta{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#7c5563}
+select.country{padding:14px 20px;border-radius:999px;border:1.5px solid #e7cfc7;background:#fff;font:700 15px Manrope;color:#3a2931;outline:none}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:40px;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,#e8b7c3,#c9a86a,#a8bfa5,#c9bde8)}
+.moment{position:relative;padding:34px 14px 0 0;cursor:pointer;background:none;border:0;text-align:left;font-family:Manrope}
+.moment::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:#fffaf4;border:3px solid #d9b3bd;transition:.3s}
+.moment.on::before{background:#c98a9b;border-color:#c98a9b;transform:scale(1.25)}
+.moment b{display:block;font-size:15px;color:#3a2931}
+.moment span{font-size:13px;color:#8a707c;font-weight:700}
+.moment-detail{margin-top:28px;background:linear-gradient(140deg,#fdf1ec,#f1ecfa);border:1px solid #eedbd4;border-radius:26px;padding:28px 32px;font-size:17px;line-height:1.7;color:#5d4550}
+.moment-detail b{font-family:"Cormorant Garamond",serif;font-size:28px;color:#3a2931;display:block;margin-bottom:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding-top:0}
+.split .photo{border-radius:34px;overflow:hidden;box-shadow:0 50px 110px rgba(160,110,120,.25)}
+.split .photo img{display:block;width:100%;height:640px;object-fit:cover}
+.feat div{padding:22px 0;border-top:1px solid #eedbd4}
+.feat h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500}
+.feat p{color:#6d5661;line-height:1.65;margin-top:6px;max-width:520px}
+.culture-check{margin-top:14px;display:grid;gap:8px}
+.culture-check span{background:#fff;border:1px solid #eedbd4;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:700;color:#6d5661}
+.app{padding-top:0}
+.appin{position:relative;border-radius:38px;overflow:hidden;color:#fffaf4;padding:clamp(48px,7vw,92px) clamp(24px,5vw,72px);background:#3a2931}
+.appin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;opacity:.5}
+.appin::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,28,36,.88),rgba(46,28,36,.35))}
+.appin>*{position:relative;z-index:2}
+.appin p{max-width:520px;line-height:1.7;color:rgba(255,250,244,.92)}
+.stores{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.store{border:1px solid rgba(255,250,244,.55);border-radius:18px;padding:14px 24px;backdrop-filter:blur(8px);background:rgba(46,28,36,.35)}
+.store small{display:block;letter-spacing:.24em;text-transform:uppercase;font-size:10px;color:#f6d9de;font-weight:800}
+.store span{font-size:19px;font-weight:800}
+footer{padding:0 clamp(20px,4vw,54px) 54px;max-width:1440px;margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#8a707c;font-size:14px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){nav .links{display:none}.venue-grid,.split,.sliders{grid-template-columns:1fr}.vgrid{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(3,1fr);gap:26px 0}.timeline::before{display:none}.split .photo img{height:460px}.venue-photo{min-height:300px}h1{font-size:62px}.bar{grid-template-columns:104px 1fr 72px}.timewrap{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+.orbitwrap{margin-top:18px;background:linear-gradient(160deg,#3a2931,#5d4550 55%,#7d76b8);border-radius:24px;overflow:hidden;position:relative}
+.orbitwrap canvas{display:block;width:100%;height:420px;touch-action:none;cursor:grab}
+.orbitwrap canvas:active{cursor:grabbing}
+.orbitbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;color:#fffaf4;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;flex-wrap:wrap}
+.orbitbar button{border:1px solid rgba(255,250,244,.55);background:transparent;color:#fffaf4;border-radius:999px;padding:8px 16px;font:800 12px Manrope;cursor:pointer}
+.playrow{display:flex;gap:12px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.playbtn{border:0;background:#3a2931;color:#fffaf4;padding:15px 28px;border-radius:999px;font:800 15px Manrope;cursor:pointer}
+.simtrack{flex:1;min-width:160px;height:8px;background:#f0e2dc;border-radius:99px;overflow:hidden}
+.simtrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8b7c3,#c9a86a,#a8bfa5);transition:width .8s ease}
+.joinbox{margin-top:28px;background:#fff;border:1px solid #eedbd4;border-radius:26px;padding:26px}
+.joinbox h4{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;margin-bottom:6px}
+.currencyrow{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#3a2931;color:#fffaf4;padding:15px 26px;border-radius:999px;font:700 14px Manrope;z-index:60;transition:.45s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 24px 50px rgba(58,41,49,.35);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.culture-check button{background:#fff;border:1px solid #eedbd4;border-radius:14px;padding:12px 16px;font:700 14px Manrope;color:#6d5661;text-align:left;cursor:pointer;transition:.25s}
+.culture-check button.done{background:#e6efe1;color:#4c6b4f;text-decoration:line-through}
+.ribbon{display:flex;gap:0;overflow:hidden;border-block:1px solid #eedbd4;background:#fdf1ec}
+.ribbon div{display:flex;gap:44px;padding:16px 22px;white-space:nowrap;animation:slide 26s linear infinite;font-family:"Cormorant Garamond",serif;font-size:24px;color:#7c5563}
+@keyframes slide{to{transform:translateX(-100%)}}
+@media(max-width:900px){.orbitwrap canvas{height:270px}}
+@media(prefers-reduced-motion:reduce){.ribbon div{animation:none}}
+</style></head><body>
+<nav><div class="logo">Wed<i>Sync</i></div><div class="links"><a href="#venue">Venue 3D</a><a href="#planner">AI Secretary</a><a href="#day">Day plan</a><a href="#vendors">Vendors</a><a href="#app">App</a></div><a class="start" href="#planner">Start free</a></nav>
+
+<header class="hero" id="hero">
+<img class="bg on" data-venue="garden" src="assets/venue.webp" alt="Garden wedding venue at golden hour">
+<img class="bg" data-venue="ballroom" src="assets/ballroom.webp" alt="Pastel wedding ballroom">
+<img class="bg" data-venue="beach" src="assets/beach.webp" alt="Beach wedding at sunset">
+<div id="night"></div><canvas id="petals"></canvas>
+<div class="hero-in">
+<div class="eyebrow">Private · Global · No vendor spam</div>
+<h1>See your wedding<br><em>before it happens.</em></h1>
+<p class="sub">Venue, seating, budget, guests and day-of plan in one calm place. AI secretary reads your real plan and surfaces what needs attention next.</p>
+<div class="cta"><a class="btn solid" href="#planner">Plan our wedding</a><a class="btn ghost" href="#venue">Enter venue in 3D</a></div>
+<div class="venuebar">
+<button class="chip on" data-v="garden">Garden estate</button>
+<button class="chip" data-v="ballroom">Ballroom</button>
+<button class="chip" data-v="beach">Beach</button>
+<div class="timewrap"><label for="timeRange">Light</label><input id="timeRange" type="range" min="0" max="100" value="18"><output id="timeOut">Golden hour</output></div>
+</div>
+<div class="hero-bar"><span><b id="cd">·</b> until your day</span><span><b>180</b> guests seated</span><span><b>4</b> events, one plan</span><span><b>$29.99</b> Premium, once</span><span>App coming soon</span></div>
+</div></header>
+
+<div class="ribbon" aria-hidden="true"><div><span>Garden estate</span><span>·</span><span>Akad + reception</span><span>·</span><span>Tea ceremony</span><span>·</span><span>Haldi to send-off</span><span>·</span><span>Villa aperitivo</span><span>·</span><span>Beach vows</span><span>·</span></div><div><span>Garden estate</span><span>·</span><span>Akad + reception</span><span>·</span><span>Tea ceremony</span><span>·</span><span>Haldi to send-off</span><span>·</span><span>Villa aperitivo</span><span>·</span><span>Beach vows</span><span>·</span></div></div>
+<section id="planner" class="reveal">
+<div class="kicker">One calm console</div>
+<h2>Every detail, <em>in sync.</em></h2>
+<p class="lead">Traditions shaped by country, vendors chosen by you, money visible early. Nothing shared, nobody spams. Try every tab · each one works.</p>
+<div class="console" id="venue">
+<div class="tabs">
+<button class="tab on" data-p="p-venue">Venue 3D + Seating</button>
+<button class="tab" data-p="p-ai">AI Secretary</button>
+<button class="tab" data-p="p-guests">Guests + RSVP</button>
+<button class="tab" data-p="p-budget">Budget</button>
+<button class="tab" data-p="p-vendors">Vendors by country</button>
+</div>
+
+<div class="pane on" id="p-venue"><div class="venue-grid">
+<div class="venue-photo">
+<img class="on" data-venue="garden" src="assets/venue.webp" alt="Garden venue">
+<img data-venue="ballroom" src="assets/ballroom.webp" alt="Ballroom venue">
+<img data-venue="beach" src="assets/beach.webp" alt="Beach venue">
+<span class="tag" id="venueTag">Garden estate · Golden hour</span></div>
+<div><h3 class="serif">Seating, solved gently</h3>
+<p class="muted">Pick a guest, then tap a table. AI balances families, languages and old friendships · harmony score moves live.</p>
+<div class="guests-pool" id="pool"></div>
+<div class="tables" id="tables"></div>
+<div class="meter"><i id="meterFill" style="width:72%"></i></div>
+<div class="stat"><span>Harmony score</span><span id="harmony">92 / 100</span></div>
+<div class="stat"><span>Seated by you</span><span id="seatedCount">0 guests placed</span></div>
+</div></div><div class="orbitwrap"><canvas id="orbit" width="900" height="520" aria-label="Drag to orbit venue in 3D"></canvas><div class="orbitbar"><span>Drag to orbit · Venue in 3D</span><span id="orbitLabel">Ceremony arch view</span><button id="orbitReset" type="button">Reset view</button></div></div>
+</div>
+
+<div class="pane" id="p-ai"><div class="chat" id="chat">
+<div class="msg ai">Good morning. <b>Florist balance</b> is due in 6 days, <b>12 guests</b> have not replied, and your ceremony still fits sunset at 17:40. Ask me anything about your plan.</div>
+<div class="quick">
+<button data-q="budget">How is our budget?</button>
+<button data-q="guests">Who has not replied?</button>
+<button data-q="vendor">Any vendor news?</button>
+<button data-q="rundown">Does rundown fit sunset?</button>
+</div>
+<form class="ask" id="askForm"><input id="askInput" placeholder="Ask about budget, guests, vendors, rundown…" autocomplete="off"><button type="submit">Ask</button></form>
+</div></div>
+
+<div class="pane" id="p-guests">
+<form class="field" id="guestForm"><input id="guestName" placeholder="Guest name" autocomplete="off">
+<select id="guestEvent" class="country"><option>Reception</option><option>Akad</option><option>Tea ceremony</option><option>Civil ceremony</option></select>
+<button type="submit">Add guest</button></form>
+<div class="rows" id="guestRows">
+<div class="row"><div><b>RSVP link, no account</b><br><span>Meal choice, plus-one, song request in one tap</span></div><span class="amt" id="rsvpCount">142 yes · 12 silent</span></div>
+<div class="row"><div><b>Aunt Mei + Uncle Chen</b><br><span>Tea ceremony + reception · vegetarian</span></div><span class="pill ok">Confirmed</span></div>
+<div class="row"><div><b>Sofia Ramirez</b><br><span>Reception · plus-one · song request sent</span></div><span class="pill ok">Confirmed</span></div>
+<div class="row"><div><b>Kenji Tanaka</b><br><span>WhatsApp reminder drafted in Japanese</span></div><span class="pill due">Waiting</span></div>
+</div></div>
+
+<div class="pane" id="p-budget">
+<div class="sliders">
+<div class="sliderbox"><label for="guestRange">Guests</label><output id="guestOut">180</output><input id="guestRange" type="range" min="40" max="400" value="180" step="10"></div>
+<div class="sliderbox"><label for="headRange">Catering per guest</label><output id="headOut">$46</output><input id="headRange" type="range" min="20" max="140" value="46" step="2"></div>
+</div>
+<div class="bars" id="bars"></div>
+<div class="total">Plan total <em id="budgetTotal">$18,920</em></div>
+<div class="currencyrow"><label for="curSel" style="font-weight:800;color:#7c5563">Currency</label><select class="country" id="curSel"><option value="1" data-sym="$">USD $</option><option value="0.92" data-sym="€">EUR €</option><option value="15500" data-sym="Rp">IDR Rp</option><option value="150" data-sym="¥">JPY ¥</option><option value="83" data-sym="₹">INR ₹</option></select><span class="muted" id="curNote">Converted live, plan stays one number.</span></div><p class="muted" style="margin-top:14px">Any currency, one clear number. Deposit dates and balances stay visible months ahead.</p>
+</div>
+
+<div class="pane" id="p-vendors">
+<select class="country" id="countrySel">
+<option value="all">All countries</option><option>Japan</option><option>Italy</option><option>Indonesia</option><option>United States</option><option>United Kingdom</option><option>India</option>
+</select>
+<p class="muted" style="margin-top:14px">Vendors register by country and city. You invite, they reply. No lead selling, no cold messages, ever.</p>
+<div class="vgrid" id="vgrid"></div>
+<div class="joinbox"><h4>Are you a vendor? Join by country.</h4><p class="muted">Register once, couples invite you. No lead fees, no cold outreach.</p>
+<form class="field" id="vendorForm" style="margin-top:16px"><input id="vName" placeholder="Business name" autocomplete="off">
+<select id="vCountry" class="country"><option>Japan</option><option>Italy</option><option>Indonesia</option><option>United States</option><option>United Kingdom</option><option>India</option></select>
+<input id="vCity" placeholder="City · Craft" autocomplete="off"><button type="submit">Register vendor</button></form></div>
+</div>
+</div></section>
+
+<section id="day" class="reveal" style="padding-top:0">
+<div class="kicker">Day-of simulation</div>
+<h2>Walk your day, <em>hour by hour.</em></h2>
+<p class="lead">Tap a moment. WedSync checks light, travel, vendor calls and guest flow before real day arrives.</p>
+<div class="timeline" id="timeline"></div>
+<div class="playrow"><button class="playbtn" id="simPlay" type="button">▶ Play day simulation</button><div class="simtrack"><i id="simFill"></i></div><b id="simClock">15:30</b></div><div class="moment-detail" id="momentDetail"></div>
+</section>
+
+<section class="split reveal">
+<div class="photo"><img src="assets/bouquet.webp" alt="Bouquet in couple hands"></div>
+<div>
+<div class="kicker">Made for two, shared with care</div>
+<h2>Your traditions,<br><em>beautifully kept.</em></h2>
+<select class="country" id="cultureSel">
+<option value="global">Global celebration</option>
+<option value="indonesia">Indonesia · akad + reception</option>
+<option value="japan">Japan · ceremony +披露宴 reception</option>
+<option value="india">India · multi-day celebration</option>
+<option value="italy">Italy · church + villa reception</option>
+</select>
+<div class="culture-check" id="cultureCheck"></div>
+<div class="feat">
+<div><h3>Premium, once</h3><p>Free plan covers essentials. Premium unlocks AI secretary, 3D seating, multi-event and exports for $29.99 per wedding. No subscription, paid in ordinary currency.</p></div>
+<div><h3>Private by default</h3><p>Guest list, budget and contracts stay yours. Vendors see only what you choose to share.</p></div>
+</div></div></section>
+
+<section class="app reveal" id="app"><div class="appin">
+<img src="assets/venue.webp" alt="">
+<div class="eyebrow">App coming soon</div>
+<h2>WedSync in<br><em>your pocket.</em></h2>
+<p>iOS and Android apps are in preparation. Start planning on web today, carry everything into app at launch.</p>
+<div class="stores"><div class="store"><small>Coming soon</small><span> App Store</span></div><div class="store"><small>Coming soon</small><span>▶ Google Play</span></div></div>
+</div></section>
+
+<footer style="background:#2e2027;color:#f7e8e4;padding:56px clamp(20px,5vw,64px) 34px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:34px;max-width:1180px;margin:auto">
+<div><div style="font-family:'Cormorant Garamond',serif;font-size:38px">Wed<i style="color:#f2c6cf">Sync</i></div>
+<p style="opacity:.8;line-height:1.7;margin-top:10px">Private AI wedding planner for global couples. No vendor spam, ever.</p></div>
+<div><h4 style="letter-spacing:.18em;font-size:12px;text-transform:uppercase;margin-bottom:14px">Project</h4>
+<p style="line-height:2"><a style="color:inherit" href="/#venue">Venue 3D</a><br><a style="color:inherit" href="/#planner">Planner</a><br><a style="color:inherit" href="/#vendors">Vendors by country</a><br><a style="color:inherit" href="/pricing">Pricing</a><br><a style="color:inherit" href="/docs">Docs</a></p></div>
+<div><h4 style="letter-spacing:.18em;font-size:12px;text-transform:uppercase;margin-bottom:14px">Legal</h4>
+<p style="line-height:2"><a style="color:inherit" href="/about">About</a><br><a style="color:inherit" href="/terms">Terms of Use</a><br><a style="color:inherit" href="/privacy">Privacy Policy</a><br><a style="color:inherit" href="/disclaimer">Disclaimer</a></p></div>
+<div><h4 style="letter-spacing:.18em;font-size:12px;text-transform:uppercase;margin-bottom:14px">App</h4>
+<p style="line-height:2"><a style="color:inherit" href="/app">App coming soon</a><br>App Store · Google Play<br>Premium $29.99 once,<br>paid in regular currency</p></div>
+</div>
+<div style="max-width:1180px;margin:38px auto 0;padding-top:20px;border-top:1px solid rgba(247,232,228,.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.85">
+<span>© 2026 WedSync · wedsync.fun</span><span>See your wedding before it happens.</span></div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* tabs */
+$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(o=>o.classList.remove('on'));t.classList.add('on');$$('.pane').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p))});
+/* venue switch + light */
+const venueNames={garden:'Garden estate',ballroom:'Pastel ballroom',beach:'Beach at sunset'};
+let lightName='Golden hour';
+function setVenue(v){$$('img[data-venue]').forEach(i=>i.classList.toggle('on',i.dataset.venue===v));$$('.chip[data-v]').forEach(c=>c.classList.toggle('on',c.dataset.v===v));$('#venueTag').textContent=venueNames[v]+' · '+lightName}
+$$('.chip[data-v]').forEach(c=>c.onclick=()=>setVenue(c.dataset.v));
+$('#timeRange').oninput=e=>{const v=+e.target.value;$('#night').style.opacity=(v/100*.92).toFixed(2);
+lightName=v<35?'Golden hour':v<70?'Dusk glow':'String lights';
+$('#timeOut').textContent=lightName;const cur=$('.chip.on').dataset.v;$('#venueTag').textContent=venueNames[cur]+' · '+lightName};
+/* hero parallax */
+const hero=$('#hero');let px=0,py=0,tx=0,ty=0;
+hero.addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*22;ty=(e.clientY/innerHeight-.5)*14});
+(function drift(){px+=(tx-px)*.045;py+=(ty-py)*.045;
+$$('.hero img.bg').forEach(i=>i.style.transform=`translate(${-px}px,${-py}px) scale(1.04)`);
+requestAnimationFrame(drift)})();
+/* petals */
+const cv=$('#petals'),x=cv.getContext('2d');let W,H;
+function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}addEventListener('resize',rs);rs();
+const P=Array.from({length:80},(_,i)=>({x:Math.random(),y:Math.random(),s:2+Math.random()*5,v:.12+Math.random()*.35,ph:Math.random()*7,hue:i%3}));
+let tt=0;(function draw(){tt+=.008;x.clearRect(0,0,W,H);
+P.forEach(p=>{p.y+=p.v/H*2.4;p.x+=Math.sin(tt*2+p.ph)*.0004;if(p.y>1.02){p.y=-.02;p.x=Math.random()}
+x.save();x.translate(p.x*W,p.y*H);x.rotate(tt*1.6+p.ph);x.beginPath();x.ellipse(0,0,p.s,p.s*.55,0,0,7);
+x.fillStyle=p.hue?'rgba(247,207,215,.8)':'rgba(221,210,240,.72)';x.fill();x.restore()});
+requestAnimationFrame(draw)})();
+/* countdown */
+const target=Date.now()+1000*60*60*24*214;
+function cd(){const d=Math.max(0,target-Date.now());const days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60;
+$('#cd').textContent=days+'d '+h+'h '+m+'m'}cd();setInterval(cd,30000);
+/* seating */
+const guests=['Aunt Mei','Sofia','Kenji','Priya','Marco','Lena','Arif','Yuki'];
+let sel=null,placed=0;const pool=$('#pool'),tablesEl=$('#tables');
+guests.forEach(g=>{const b=document.createElement('button');b.className='gchip';b.textContent=g;
+b.onclick=()=>{if(b.classList.contains('done'))return;$$('.gchip').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');sel=b};pool.appendChild(b)});
+for(let i=1;i<=12;i++){const d=document.createElement('div');d.className='tbl'+(i<=6?' full':'');
+d.innerHTML=i+'<small>'+(i<=6?'8 seated':'open')+'</small>';
+d.onclick=()=>{if(!sel)return;d.classList.add('full');d.innerHTML=i+'<small>'+sel.textContent+' ✓</small>';
+sel.classList.add('done');sel.classList.remove('sel');sel=null;placed++;
+$('#seatedCount').textContent=placed+' guest'+(placed>1?'s':'')+' placed';
+const score=Math.min(99,92+placed);$('#harmony').textContent=score+' / 100';$('#meterFill').style.width=score+'%'};
+tablesEl.appendChild(d)}
+/* AI secretary */
+const answers={
+budget:'Plan total sits at <b>$18,920</b>. Venue deposit is paid, florist balance <b>$1,150</b> lands in 6 days, photo and film are fully paid. You remain <b>$1,080 under</b> your ceiling.',
+guests:'<b>12 guests</b> have not replied: 5 family, 4 friends, 3 colleagues. I drafted gentle WhatsApp reminders in English and Japanese · ready for your approval, nothing sent yet.',
+vendor:'<b>3 quotes</b> arrived inside your plan: florist, string quartet, late-night coffee cart. No cold messages reached you. Florist quote matches budget; quartet runs $180 over.',
+rundown:'Ceremony <b>17:40</b> catches golden light, portraits finish before dusk, dinner opens <b>19:00</b>. One risk: guest transfer needs 25 minutes, so I moved welcome drinks earlier.',
+default:'I checked your plan. Budget, guests, vendors and rundown stay in sync · next action is florist balance in <b>6 days</b>. Ask about budget, guests, vendors or rundown for detail.'};
+function ask(q,label){const chat=$('#chat'),form=$('#askForm');
+const me=document.createElement('div');me.className='msg me';me.textContent=label;chat.insertBefore(me,form);
+const ai=document.createElement('div');ai.className='msg ai';ai.innerHTML='Reading your plan…';chat.insertBefore(ai,form);
+setTimeout(()=>{ai.innerHTML=answers[q]||answers.default;ai.scrollIntoView({behavior:'smooth',block:'nearest'})},650)}
+$$('.quick button').forEach(b=>b.onclick=()=>ask(b.dataset.q,b.textContent));
+$('#askForm').onsubmit=e=>{e.preventDefault();const v=$('#askInput').value.trim();if(!v)return;$('#askInput').value='';
+const k=/budget|money|cost|pay/i.test(v)?'budget':/guest|rsvp|repl/i.test(v)?'guests':/vendor|florist|quote/i.test(v)?'vendor':/rundown|sunset|schedule|time/i.test(v)?'rundown':'default';
+ask(k,v)};
+/* guests */
+let yes=142,silent=12;
+$('#guestForm').onsubmit=e=>{e.preventDefault();const name=$('#guestName').value.trim();if(!name)return;
+const row=document.createElement('div');row.className='row';
+row.innerHTML='<div><b></b><br><span>'+$('#guestEvent').value+' · RSVP link ready to send</span></div><span class="pill ai">Invited</span>';
+row.querySelector('b').textContent=name;$('#guestRows').appendChild(row);$('#guestName').value='';silent++;
+$('#rsvpCount').textContent=yes+' yes · '+silent+' silent'};
+/* budget */
+const cats=[['Venue',4200,'#e8b7c3'],['Catering',0,'#c9a86a'],['Photo + film',2800,'#a8bfa5'],['Flowers + decor',1900,'#c9bde8'],['Music + lighting',1400,'#f0c9a8']];
+function budget(){const g=+$('#guestRange').value,h=+$('#headRange').value;
+$('#guestOut').textContent=g;$('#headOut').textContent='$'+h;cats[1][1]=g*h;
+const total=cats.reduce((s,c)=>s+c[1],0),max=Math.max(...cats.map(c=>c[1]));
+$('#bars').innerHTML=cats.map(c=>'<div class="bar"><span>'+c[0]+'</span><div class="track"><div class="fill" style="width:'+Math.round(c[1]/max*100)+'%;background:'+c[2]+'"></div></div><span>$'+c[1].toLocaleString()+'</span></div>').join('');
+$('#budgetTotal').textContent='$'+total.toLocaleString()}
+$('#guestRange').oninput=budget;$('#headRange').oninput=budget;budget();
+/* vendors */
+const vendors=[
+['Sakura Atelier','Japan','Kyoto · Florist','Garden flowers, seasonal ikebana accents','from $1,100'],
+['Lumière Films','Italy','Lake Como · Film','Editorial wedding films, drone included','from $2,400'],
+['Bunga Rangkaian','Indonesia','Jakarta · Decor','Akad backdrop, pastel stage, fresh flowers','from $850'],
+['Golden Hour Photo','United States','California · Photo','Film + digital, sunset portraits','from $2,900'],
+['Willow & Sage','United Kingdom','Cotswolds · Planner','Full planning, calm day-of coordination','from $3,200'],
+['Mehndi by Anaya','India','Jaipur · Mehndi artist','Bridal mehndi, guest corner, natural henna','from $420'],
+['Quartet Pastel','Italy','Tuscany · Music','Strings for ceremony and aperitivo','from $980'],
+['Hanabi Strings','Japan','Tokyo · Music','Western classics with koto arrangements','from $760'],
+['Sage Table Co.','United Kingdom','London · Catering','Seasonal sharing menus, late-night snacks','from $68 / guest']];
+function renderVendors(c){$('#vgrid').innerHTML=vendors.filter(v=>c==='all'||v[1]===c)
+.map(v=>'<div class="vcard"><h4>'+v[0]+'</h4><p>'+v[3]+'</p><div class="meta"><span>'+v[2]+'</span><span>'+v[4]+'</span></div></div>').join('')}
+$('#countrySel').onchange=e=>renderVendors(e.target.value);renderVendors('all');
+/* timeline */
+const moments=[
+['15:30','Getting ready','Hair, makeup and details photographed in soft window light. Rings, letters and bouquet stay on one tray · nothing gets lost.'],
+['17:40','Ceremony','Golden light crosses aisle as vows begin. String quartet cue synced with processional order.'],
+['18:20','Portraits','Family groups first, couple portraits last in warmest light. Guest drinks already flowing.'],
+['19:00','Dinner','180 guests seated in 12 minutes. Table hosts named in app, meal choices printed per seat.'],
+['20:45','First dance','String lights at full glow. Band and lighting cues shared with every vendor.'],
+['22:30','Send-off','Sparkler line, car waiting, gifts and cards collected by planner. Day closes calmly.']];
+const tl=$('#timeline');
+moments.forEach((m,i)=>{const b=document.createElement('button');b.className='moment'+(i===1?' on':'');
+b.innerHTML='<span>'+m[0]+'</span><b>'+m[1]+'</b>';
+b.onclick=()=>{$$('.moment').forEach(o=>o.classList.remove('on'));b.classList.add('on');
+$('#momentDetail').innerHTML='<b>'+m[0]+' · '+m[1]+'</b>'+m[2]};tl.appendChild(b)});
+$('#momentDetail').innerHTML='<b>17:40 · Ceremony</b>'+moments[1][2];
+/* culture */
+const cultures={
+global:['Welcome drinks + ceremony flow','Multi-language RSVP pages','Guest travel + hotel block','Day-of timeline shared with vendors'],
+indonesia:['Akad nikah checklist + documents','Seserahan list and handover','Resepsi rundown with family cues','Vendor payments in rupiah, tracked calmly'],
+japan:['Ceremony + reception (披露宴) flow','Guest gift (ご祝儀) tracking','Speech order and MC cues','Return gifts (引き出物) list'],
+india:['Haldi, mehndi, sangeet, ceremony','Multi-day guest invites per event','Outfit changes and makeup calls','Family hosting duties by day'],
+italy:['Church or civil ceremony papers','Aperitivo hour before dinner','Long-table seating under lights','Late-night confettata and dancing']};
+function culture(k){$('#cultureCheck').innerHTML=cultures[k].map(c=>'<button type="button">○ '+c+'</button>').join('');$$('#cultureCheck button').forEach(b=>b.onclick=()=>{b.classList.toggle('done');b.textContent=(b.classList.contains('done')?'✓ ':'○ ')+b.textContent.slice(2);toast(b.classList.contains('done')?'Tradition kept. Checklist updated.':'Reopened for planning.')})}
+$('#cultureSel').onchange=e=>culture(e.target.value);culture('global');
+
+/* toast */
+let toastTimer;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+/* orbit venue 3D, drag to rotate */
+const oc=$('#orbit'),ox=oc.getContext('2d');let yaw=-0.6,pitch=0.62,dragging=false,lx=0,ly=0,autoSpin=true;
+oc.addEventListener('pointerdown',e=>{dragging=true;autoSpin=false;lx=e.clientX;ly=e.clientY;oc.setPointerCapture(e.pointerId)});
+oc.addEventListener('pointermove',e=>{if(!dragging)return;yaw+=(e.clientX-lx)*0.008;pitch=Math.max(0.25,Math.min(1.15,pitch+(e.clientY-ly)*0.005));lx=e.clientX;ly=e.clientY});
+['pointerup','pointercancel'].forEach(ev=>oc.addEventListener(ev,()=>dragging=false));
+$('#orbitReset').onclick=()=>{yaw=-0.6;pitch=0.62;autoSpin=true;toast('Venue view reset.')};
+function proj(x,y,z){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+let X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,D=Z*cp+y*sp;const sc=620/(620+D*0.55);
+return[450+X*sc,300-Y*sc,D,sc]}
+function drawOrbit(t){const w=oc.width,h=oc.height;ox.clearRect(0,0,w,h);
+const g=ox.createLinearGradient(0,0,0,h);g.addColorStop(0,'#4a3444');g.addColorStop(.6,'#6d5568');g.addColorStop(1,'#8a7a8e');ox.fillStyle=g;ox.fillRect(0,0,w,h);
+/* floor grid */
+ox.strokeStyle='rgba(255,250,244,.16)';ox.lineWidth=1;
+for(let i=-5;i<=5;i++){let a=proj(i*52,0,-260),b=proj(i*52,0,260);ox.beginPath();ox.moveTo(a[0],a[1]);ox.lineTo(b[0],b[1]);ox.stroke();
+a=proj(-260,0,i*52);b=proj(260,0,i*52);ox.beginPath();ox.moveTo(a[0],a[1]);ox.lineTo(b[0],b[1]);ox.stroke()}
+/* aisle */
+let aisle=[proj(-26,1,250),proj(26,1,250),proj(26,1,-190),proj(-26,1,-190)];
+ox.beginPath();aisle.forEach((p,i)=>i?ox.lineTo(p[0],p[1]):ox.moveTo(p[0],p[1]));ox.closePath();ox.fillStyle='rgba(247,207,215,.5)';ox.fill();
+/* arch */
+ox.lineWidth=7;ox.strokeStyle='#f2c6cf';ox.beginPath();
+for(let i=0;i<=40;i++){const a=Math.PI*i/40;const p=proj(Math.cos(a)*86,Math.sin(a)*150,-190);i?ox.lineTo(p[0],p[1]):ox.moveTo(p[0],p[1])}ox.stroke();
+for(let i=0;i<26;i++){const a=Math.PI*i/25;const p=proj(Math.cos(a)*86,Math.sin(a)*150,-190);
+ox.beginPath();ox.arc(p[0],p[1],5+((i*7)%4),0,7);ox.fillStyle=i%3?'#f7cfd7':(i%3===1?'#c9bde8':'#fffaf4');ox.fill()}
+/* tables with depth sort */
+const tbls=[];for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=(c<2?-1:1)*(95+ (c%2)*105),z=-120+r*115;tbls.push([x,z])}
+tbls.map(([x,z])=>({x,z,d:proj(x,0,z)[2]})).sort((a,b)=>b.d-a.d).forEach(({x,z})=>{
+const c=proj(x,26,z),r=44*c[3];
+ox.beginPath();ox.ellipse(c[0],c[1]+r*0.42,r,r*0.34,0,0,7);ox.fillStyle='rgba(46,28,36,.28)';ox.fill();
+ox.beginPath();ox.ellipse(c[0],c[1],r,r*0.4,0,0,7);ox.fillStyle='#fffaf4';ox.fill();ox.strokeStyle='#d9b3bd';ox.lineWidth=1.5;ox.stroke();
+ox.beginPath();ox.arc(c[0],c[1]-4,7*c[3],0,7);ox.fillStyle='#e8b7c3';ox.fill();
+for(let i=0;i<8;i++){const a=i/8*Math.PI*2+t*0.00002;ox.beginPath();ox.arc(c[0]+Math.cos(a)*r*1.12,c[1]+Math.sin(a)*r*0.45,3.4*c[3],0,7);ox.fillStyle='#c9a86a';ox.fill()}});
+/* string lights */
+ox.strokeStyle='rgba(246,201,139,.55)';ox.lineWidth=1.4;
+for(let sIdx=-1;sIdx<=1;sIdx++){ox.beginPath();for(let i=0;i<=30;i++){const z=-220+i/30*440;const sag=Math.sin(i/30*Math.PI)*26;const p=proj(sIdx*170,168-sag,z);i?ox.lineTo(p[0],p[1]):ox.moveTo(p[0],p[1])}ox.stroke();
+for(let i=0;i<=14;i++){const z=-220+i/14*440;const sag=Math.sin(i/14*Math.PI)*26;const p=proj(sIdx*170,162-sag,z);
+const tw=2.6+Math.sin(t*0.004+i*1.7+sIdx)*1.1;ox.beginPath();ox.arc(p[0],p[1],tw,0,7);ox.fillStyle='#f6c98b';ox.fill()}}
+const deg=((yaw*180/Math.PI)%360+360)%360;
+$('#orbitLabel').textContent=deg<70||deg>300?'Ceremony arch view':deg<160?'Guest tables view':deg<250?'String lights view':'Aisle view';
+if(autoSpin&&!dragging)yaw+=0.0016;
+requestAnimationFrame(drawOrbit)}
+requestAnimationFrame(drawOrbit);
+/* day simulation autoplay */
+let simTimer=null,simIdx=1;
+function showMoment(i){simIdx=i;$$('.moment').forEach((o,j)=>o.classList.toggle('on',j===i));
+$('#momentDetail').innerHTML='<b>'+moments[i][0]+' · '+moments[i][1]+'</b>'+moments[i][2];
+$('#simFill').style.width=((i+1)/moments.length*100)+'%';$('#simClock').textContent=moments[i][0]}
+$('#simPlay').onclick=()=>{if(simTimer){clearInterval(simTimer);simTimer=null;$('#simPlay').textContent='▶ Play day simulation';return}
+$('#simPlay').textContent='❚❚ Pause simulation';let i=0;showMoment(0);
+simTimer=setInterval(()=>{i++;if(i>=moments.length){clearInterval(simTimer);simTimer=null;$('#simPlay').textContent='▶ Replay day simulation';toast('Day simulation complete. Calm from first look to send-off.');return}showMoment(i)},1900)};
+$$('.moment').forEach((b,i)=>b.addEventListener('click',()=>showMoment(i)));
+/* vendor registration */
+$('#vendorForm').onsubmit=e=>{e.preventDefault();const name=$('#vName').value.trim();if(!name){toast('Add a business name first.');return}
+vendors.unshift([name,$('#vCountry').value,($('#vCity').value.trim()||'New vendor'),'Newly registered · couples invite you directly','Quote on invite']);
+$('#countrySel').value=$('#vCountry').value;renderVendors($('#vCountry').value);
+$('#vName').value='';$('#vCity').value='';toast(name+' registered in '+$('#vCountry').value+'. Couples can invite you now.')};
+/* currency conversion */
+$('#curSel').onchange=e=>{const rate=+e.target.value,sym=e.target.selectedOptions[0].dataset.sym;
+const g=+$('#guestRange').value,h=+$('#headRange').value;
+const total=cats.reduce((sum,c)=>sum+c[1],0);
+$('#budgetTotal').textContent=sym+Math.round(total*rate).toLocaleString();
+$('#curNote').textContent='Plan total converted at mock rate · '+sym+Math.round(total*rate).toLocaleString()};
+/* seating + guest feedback */
+const origTables=tablesEl;origTables.addEventListener('click',()=>{if(placed>0)toast('Seated. Harmony score updated live.')});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
