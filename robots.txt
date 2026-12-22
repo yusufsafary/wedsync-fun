@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wedsync.fun/sitemap.xml
