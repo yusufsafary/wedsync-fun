@@ -1,0 +1,6 @@
+# WedSync
+Private AI wedding planner for global couples. See venue, seating, budget and day plan before it happens. No vendor spam.
+Site: https://wedsync.fun/
+Pages: /about /pricing /app /docs /terms /privacy /disclaimer
+App: coming soon on App Store and Google Play. Premium $29.99 paid once in regular currency.
+Vendors register by country and city, couples invite directly.
